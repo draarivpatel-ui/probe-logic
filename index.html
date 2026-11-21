@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: data:; base-uri 'none'; form-action 'none'">
+<title>Probe Logic</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><h1>Probe Logic</h1><button id="next" type="button">Next challenge</button></header>
+<main>
+<section class="lab" aria-labelledby="probe-heading"><h2 id="probe-heading">Choose a probe</h2><div id="probes"><fieldset class="probe-field"><legend>Input pair A&nbsp;B to measure</legend><label class="probe-option"><input type="radio" name="probe" value="00"><span class="bits">00</span><span class="badge" hidden>recommended</span></label><label class="probe-option"><input type="radio" name="probe" value="01"><span class="bits">01</span><span class="badge" hidden>recommended</span></label><label class="probe-option"><input type="radio" name="probe" value="10"><span class="bits">10</span><span class="badge" hidden>recommended</span></label><label class="probe-option"><input type="radio" name="probe" value="11"><span class="bits">11</span><span class="badge" hidden>recommended</span></label></fieldset></div><svg id="split" role="img" viewBox="0 0 420 160" aria-labelledby="split-title"><title id="split-title">Predicted split of remaining gates</title><line class="trunk" x1="16" y1="84" x2="118" y2="84"/><circle class="junction" cx="118" cy="84" r="5"/><line class="branch" x1="118" y1="84" x2="206" y2="40"/><line class="branch" x1="118" y1="84" x2="206" y2="128"/><text id="split-trunk-count" class="count" x="16" y="62">8 candidate gates</text><text class="branch-label" x="132" y="42">reads 0</text><text class="branch-label" x="132" y="150">reads 1</text><rect id="split-zero-bar" class="bar zero" x="208" y="28" width="2" height="22" rx="4"/><text id="split-zero-count" class="count" x="216" y="44">0 gates</text><rect id="split-one-bar" class="bar one" x="208" y="116" width="2" height="22" rx="4"/><text id="split-one-count" class="count" x="216" y="132">0 gates</text></svg><p id="split-detail" aria-live="polite"></p><button id="run" type="button">Run probe</button><p id="status" role="status"></p><p class="scope-note">Every reading here is a simulated, perfect measurement of one hidden two-input gate. Real probe noise and gates outside the eight in the register are out of scope.</p></section>
+<section class="register" aria-labelledby="candidate-heading"><h2 id="candidate-heading">Candidate gates</h2><div id="candidate-table"></div></section>
+<section class="journal" aria-labelledby="readings-heading"><h2 id="readings-heading">Probe log</h2><ol id="log"></ol><button id="reset" type="button">Restart this challenge</button></section>
+</main>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
