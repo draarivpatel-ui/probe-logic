@@ -9,9 +9,29 @@
   function entropy(p) {
     return p === 0 || p === 1 ? 0 : -p*Math.log2(p) - (1-p)*Math.log2(1-p);
   }
+  const blockedPrototypes = [
+    Array.prototype, Map.prototype, Set.prototype, WeakMap.prototype, WeakSet.prototype,
+    Date.prototype, RegExp.prototype, Promise.prototype, Error.prototype,
+    Boolean.prototype, Number.prototype, String.prototype, ArrayBuffer.prototype,
+    DataView.prototype, Object.getPrototypeOf(Uint8Array.prototype)
+  ];
+  if (typeof SharedArrayBuffer === 'function') blockedPrototypes.push(SharedArrayBuffer.prototype);
+  if (typeof WeakRef === 'function') blockedPrototypes.push(WeakRef.prototype);
+  if (typeof FinalizationRegistry === 'function') blockedPrototypes.push(FinalizationRegistry.prototype);
+
+  function isObservationContainer(value) {
+    if (typeof value !== 'object' || value === null) return false;
+    let proto = Object.getPrototypeOf(value);
+    while (proto !== null) {
+      if (blockedPrototypes.includes(proto)) return false;
+      if (proto === Object.prototype) return true;
+      proto = Object.getPrototypeOf(proto);
+    }
+    return true;
+  }
+
   function analyze(observations) {
-    if (typeof observations !== 'object' || observations === null || Array.isArray(observations) ||
-        Object.prototype.toString.call(observations) !== '[object Object]') {
+    if (!isObservationContainer(observations)) {
       throw new TypeError('observations must be a plain object');
     }
     // Snapshot the own enumerable pairs once: the same list drives validation,

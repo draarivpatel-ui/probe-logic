@@ -17,6 +17,19 @@ body {
   font-size: 15px;
   line-height: 1.45;
 }
+.skip-link {
+  position: absolute;
+  left: 0.75rem;
+  top: 0.5rem;
+  z-index: 20;
+  transform: translateY(-180%);
+  background: var(--graphite);
+  color: var(--cream);
+  border-radius: 4px;
+  padding: 0.45rem 0.7rem;
+  font-weight: 700;
+}
+.skip-link:focus { transform: translateY(0); }
 .bits {
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   font-variant-numeric: tabular-nums;
