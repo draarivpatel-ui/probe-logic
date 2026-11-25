@@ -68,6 +68,10 @@ test('document declares language, charset and viewport', () => {
   assert.match(html, /<title>[^<]+<\/title>/);
 });
 
+test('favicon is embedded as a data URI so no browser request can 404', () => {
+  assert.match(html, /<link rel="icon" href="data:image\/svg\+xml,/);
+});
+
 test('content security policy is declared and offline tight', () => {
   const m = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)"/);
   assert.ok(m, 'CSP meta tag present');
