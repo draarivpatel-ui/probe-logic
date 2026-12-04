@@ -12,6 +12,9 @@
   var runBtn = document.getElementById('run');
   var nextBtn = document.getElementById('next');
   var resetBtn = document.getElementById('reset');
+  var judgeBtn = document.getElementById('judge-demo');
+  var judgeResultEl = document.getElementById('judge-result');
+  var judgeStepsEl = document.getElementById('judge-steps');
   var statusEl = document.getElementById('status');
   var detailEl = document.getElementById('split-detail');
   var logEl = document.getElementById('log');
@@ -204,8 +207,44 @@
     logEntries = [];
     lastReading = null;
     selected = PL.analyze(observations).recommended;
+    judgeResultEl.textContent = 'Restart this challenge and get a computed deduction trace for a 30-second review.';
+    judgeStepsEl.replaceChildren();
+    judgeStepsEl.hidden = true;
     render();
   }
+
+  function measureProbe(input) {
+    var bit = PL.output(hiddenGate(), input);
+    observations[input] = bit;
+    logEntries.push({ input: input, bit: bit });
+    lastReading = { input: input, bit: bit };
+    var after = PL.analyze(observations);
+    selected = after.recommended;
+    return after;
+  }
+
+  judgeBtn.addEventListener('click', function () {
+    clearCase();
+    var analysis = PL.analyze(observations);
+    var initialCount = analysis.candidates.length;
+    while (analysis.recommended && logEntries.length < PL.inputs.length) {
+      var input = analysis.recommended;
+      var choice = choiceFor(analysis, input);
+      var countBefore = analysis.candidates.length;
+      analysis = measureProbe(input);
+      var step = document.createElement('li');
+      step.textContent = 'Probe ' + input + ' read ' + lastReading.bit + ', leaving ' +
+        analysis.candidates.length + ' of ' + countBefore + ' candidates. Expected information gain ' +
+        choice.gain.toFixed(2) + ' bits.';
+      judgeStepsEl.appendChild(step);
+    }
+    render();
+    var solved = analysis.candidates.length === 1 && analysis.candidates[0] === hiddenGate();
+    judgeResultEl.textContent = (solved ? 'Identified ' + analysis.candidates[0] : 'No unique gate identified') +
+      ' after ' + logEntries.length + ' probes. ' + initialCount + ' candidates reduced to ' +
+      analysis.candidates.length + '. Readings are simulated, not hardware measurements.';
+    judgeStepsEl.hidden = false;
+  });
 
   radios.forEach(function (radio) {
     radio.addEventListener('change', function () {
@@ -220,12 +259,7 @@
     var hadFocus = document.activeElement === runBtn;
     var before = PL.analyze(observations);
     if (!selected || before.candidates.length <= 1) return;
-    var bit = PL.output(hiddenGate(), selected);
-    observations[selected] = bit;
-    logEntries.push({ input: selected, bit: bit });
-    lastReading = { input: selected, bit: bit };
-    var after = PL.analyze(observations);
-    selected = after.recommended;
+    var after = measureProbe(selected);
     render();
     if (after.candidates.length <= 1 && hadFocus) nextBtn.focus();
   });
