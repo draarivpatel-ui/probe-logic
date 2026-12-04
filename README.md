@@ -26,11 +26,11 @@ Requires Node.js (no packages). From this folder:
 npm test
 ```
 
-The 204-test suite checks `engine.js` output bits, candidate elimination,
+The 206-test suite checks `engine.js` output bits, candidate elimination,
 split counts, information gain and recommendation optimality for every gate
 against every reachable set of observations, input validation, plus static
-checks of the markup, styles, accessibility hooks and content security
-policy.
+checks of the markup, styles, accessibility hooks, content security
+policy and the social preview card.
 
 ## Boundaries
 
